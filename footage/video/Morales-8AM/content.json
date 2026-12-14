@@ -1,0 +1,115 @@
+{
+ "version": 4,
+ "P00": {
+  "bio": "I'm Alexander Morales, originally from Colombia and currently living in New York City. I'm currently studying Emerging Media Technology, and I have a background in New Media Technology. I'm a creative person who enjoys learning new things, trying different ideas, and working on projects where I can use my imagination and hands-on skills.\n\nI'm interested in graphic design, digital art, video production, photography, music production, 3D printing, and game development. I also enjoy anime, gaming, drawing, and listening to music. I like creating things, experimenting with different techniques, and learning through experience. Sometimes I start a project without knowing exactly how I'm going to finish it, but I enjoy the process of figuring things out along the way.\n\nBeing Colombian is an important part of my identity. I carry my culture and roots with me while building my life in New York. I'm someone who is curious, creative, and always looking for something new to learn or try. I like challenging myself, exploring different interests, and figuring things out along the way.\n\nI'm still figuring out exactly where I want to go in life, but I know I want to do something that allows me to be creative, express myself, and turn my ideas into something real."
+ },
+ "P01": {
+  "writing": [],
+  "slides": [
+   "P01/slides/001.jpg",
+   "P01/slides/002.jpg",
+   "P01/slides/003.jpg",
+   "P01/slides/004.jpg",
+   "P01/slides/005.jpg",
+   "P01/slides/006.jpg",
+   "P01/slides/007.jpg"
+  ],
+  "pictures": []
+ },
+ "P03": {
+  "writing": [
+   {
+    "title": "Desing interview for pj3",
+    "text": "Interview\n\nPick up the phone and turn it on.\n\nGo to my music app (Apple Music, Spotify).\n\nPut on headphones.\n\nHe expected it to work correctly, but sometimes there are connectivity issues, and he wants his music to work offline (the app has this function, but it seems there is no info about it, or it's not clear for customers (Apple Music) \nWants ways to find more music\n\nPossible solutions \n\nCustom solution to capture his overall music taste and favorite artists; apps can help find similar artists based on preferences. Having an alternative way for him to download his music, keeping in mind the music he listens to currently (maybe his top 20) \n\nOr a way to help him discover more music.\n\n\nThis interview changed the way I approached the problem because it made me look beyond my own perspective. Usually, when I try to solve a problem, I tend to approach it through my own experiences as a user. Initially, I thought the main issue was simply losing internet connection and finding a way to keep listening to music offline. However, after hearing my partner's experience, I realized there was another opportunity to improve music discovery. Although apps like Spotify already offer offline features, I had not considered how this experience could also help users discover new artists without an internet connection. His answers gave me a different perspective on the problems users might face and what they might actually want. It also helped me come up with ideas I probably would not have considered on my own.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nInitial Idea Rationale\nMy original concept for the project came from a very familiar problem with music streaming apps: you've got absolutely no access to your music when you're offline. The idea was to make offline listening easier, but also to do something more useful when you're offline. Rather than just giving you the songs you've already got downloaded, the idea was to create a weekly selection of 20 tracks tailored to the user, based on their favorite artists and their listening history.\nThe aim is convenience combined with music discovery. The recommended tracks would be pre-populated so that you can listen to them offline and discover artists and tracks you may not have otherwise. Offline capability is to be obvious and easy to use, not something you have to go into the settings to find.\nMy primary aim is to create a very simple, personal music experience whereby you can just keep listening and keep discovering new music even when you're offline.\n\n\n\n\n\n\n\n\n\n\n\n\n-361949123825"
+   }
+  ],
+  "slides": [
+   "P03/slides/001.jpg",
+   "P03/slides/002.jpg",
+   "P03/slides/003.jpg"
+  ],
+  "pictures": [
+   "P03/pictures/001.jpg",
+   "P03/pictures/002.jpg",
+   "P03/pictures/003.jpg",
+   "P03/pictures/004.jpg",
+   "P03/pictures/005.jpg",
+   "P03/pictures/006.jpg",
+   "P03/pictures/007.jpg"
+  ]
+ },
+ "sounds": [
+  {
+   "id": "9723",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "101234",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "156526",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "163155",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "178074",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "198626",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "201736",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "234122",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "330345",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "476183",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "545055",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "682961",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  }
+ ]
+}

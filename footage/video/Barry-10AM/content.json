@@ -1,0 +1,57 @@
+{
+ "version": 4,
+ "P00": {
+  "bio": "My name is Ibrahima Barry. I am 22 years old and I am currently in City Tech to pursue my Bachelor\u2019s Degree. The reason I am pursuing for my Bachelor\u2019s Degree is so I can find a very successful job that can fill all my needs for a happy and brighter future. I always like to work hard and do my best no matter how difficult it may be. I always like to do my best and try to help out anyway I can to be a very successful person and to make my whole entire family proud of who I am becoming. Getting my Bachelor\u2019s Degree can really help me a lot when trying to get me these things I want and very well need in my whole life. Who am I a person without my hobbies? I have several hobbies I have in mind. I love to play video games a lot, especially on my PC. I am a PC gamer who plays games like Fortnite, Call of Duty, Sonic, League of Legends, TF2, Marvel Rivals, and etc. I also love to read comics, most notably Marvel and DC Comics, but I seem to like DC better because their comics seem more enjoyable to me than Marvel. I mean Marvel does have better games but I liked DC when I was still little and I still love them way more than ever. The Reason I am in MTEC 1101 class because I am in the Media Tech major in City Tech and I am working hard to earn my Bachelor\u2019s Degree no matter what. I will work my hardest to achieve my goals and make my entire family proud of me, no matter what. That is all."
+ },
+ "P01": {
+  "writing": [],
+  "slides": [
+   "P01/slides/001.jpg",
+   "P01/slides/002.jpg",
+   "P01/slides/003.jpg",
+   "P01/slides/004.jpg",
+   "P01/slides/005.jpg",
+   "P01/slides/006.jpg",
+   "P01/slides/007.jpg"
+  ],
+  "pictures": []
+ },
+ "P03": {
+  "writing": [],
+  "slides": [
+   "P03/slides/001.jpg",
+   "P03/slides/002.jpg",
+   "P03/slides/003.jpg",
+   "P03/slides/004.jpg"
+  ],
+  "pictures": []
+ },
+ "P04": {
+  "writing": [],
+  "slides": [
+   "P04/slides/001.jpg",
+   "P04/slides/002.jpg"
+  ],
+  "pictures": []
+ },
+ "sounds": [
+  {
+   "id": "220808",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "462478",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "625633",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  }
+ ]
+}

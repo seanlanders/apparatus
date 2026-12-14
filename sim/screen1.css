@@ -1,0 +1,37 @@
+/* screen1.css: screen 1 as a page. Laid out at 1920 x 1080 and scaled to fit wherever it's put. */
+.s1 {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  transform-origin: 0 0; background: #000; overflow: hidden; color: #eee;
+  font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.s1-layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.s1-video, .s1-img { object-fit: contain; background: #000; }
+
+/* P00: the bio page */
+.s1-bio { display: flex; align-items: center; gap: 100px; padding: 0 130px; box-sizing: border-box; }
+.s1-icon { width: 448px; height: 336px; image-rendering: pixelated; flex: none; }
+.s1-bio-text { flex: 1; display: flex; flex-direction: column; height: 860px; justify-content: center; }
+.s1-name { font: bold 76px/1.05 ui-monospace, Consolas, Menlo, monospace; letter-spacing: 2px; }
+.s1-sec { font: 32px ui-monospace, Consolas, Menlo, monospace; color: #8c8c8c; margin: 14px 0 40px; }
+.s1-bio-body { font-size: 32px; line-height: 1.45; white-space: pre-wrap; overflow: hidden; }
+.s1-bio-body.none { color: #777; font-style: italic; }
+
+/* writing */
+.s1-text { padding: 100px 240px; box-sizing: border-box; display: flex; flex-direction: column; }
+.s1-title { font: 34px ui-monospace, Consolas, Menlo, monospace; color: #8c8c8c; margin-bottom: 44px; }
+.s1-text-body { font-size: 40px; line-height: 1.5; white-space: pre-wrap; overflow: hidden; flex: 1; }
+
+/* nothing here */
+.s1-slate {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 44px/1.5 ui-monospace, Consolas, Menlo, monospace; color: #7a7a7a; white-space: pre-line;
+}
+
+/* how to use what just opened; fades out */
+.s1-toast {
+  position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%);
+  padding: 18px 36px; background: rgba(0, 0, 0, 0.75); border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px; font: 32px ui-monospace, Consolas, Menlo, monospace; color: #fff;
+  white-space: nowrap; opacity: 0; transition: opacity 0.4s; pointer-events: none;
+}
+.s1-toast.on { opacity: 1; }

@@ -1,0 +1,54 @@
+{
+ "version": 4,
+ "P00": {
+  "bio": "Kris Moya\n12/14/26\n\nDuring my time here at city tech, I want to learn a lot of new things. My main goal is graduating with knowing how to both design and develop video games. When I first declared my major, emerginging media technology, I declared something that I knew I had a passion for. Although, I had discovered that my major required math which I am personally not the best at, I still want to attempt at giving all my best that I can."
+ },
+ "P01": {
+  "writing": [],
+  "slides": [
+   "P01/slides/001.jpg",
+   "P01/slides/002.jpg",
+   "P01/slides/003.jpg",
+   "P01/slides/004.jpg",
+   "P01/slides/005.jpg",
+   "P01/slides/006.jpg",
+   "P01/slides/007.jpg"
+  ],
+  "pictures": []
+ },
+ "P03": {
+  "writing": [
+   {
+    "title": "P03",
+    "text": "Kris M.\n\n\tThe reasoning behind of why I picked to do a hotspot prototype was based on my activity 8 ideas. First, my partner and I had listed 5 tasks that we perform each week, and I noticed that we both had video games as one of our tasks. When taking this task to use as a base idea for any prototype concepts, I had thought about an issue that I have when performing this task sometimes and came up with ideas for a solution. A main solution that I was able to come up with was a hotspot. Although this already exists, my hotspot prototype would have many wifi connections to them; in case one goes out, the user can quickly reconnect to another available wifi without interrupting gameplay. \n\nLink to figma project:\n https://www.figma.com/design/H0odPxw42Uc5QNyjRMO3G9/Hotspot-Prototype?node-id=0-1&t=FtSUUhTVE6D3gW0B-1\n\nFlow chart:\nTurn on console \u2192 Hotspot automatically connects \u2192 User can play games without any issues\n(Has to be manually connected when first time use.)\t(If the internet goes out, the hotspot will                            \n                                     reconnect to the next option and will notify the user when this happens.)\n\nPictures of process:\nThese are pictures of the building process of the hotspot prototype. The first picture displays the 3 different modes; the home, the gallery, the detail. The next 3 pictures display the layers of shapes and text I've used for each phone screen. The last 3 pictures are the playtesting of the user\u2019s POV. \n\n\n\n\n\n\n\n\n\n\tResearch and materials that I've used were based off my own experiences and knowledge of how hotspots and how internet connections work on devices. This is how I actually came up with this prototype for project 3 afterall."
+   }
+  ],
+  "slides": [
+   "P03/slides/001.jpg",
+   "P03/slides/002.jpg",
+   "P03/slides/003.jpg"
+  ],
+  "pictures": [
+   "P03/pictures/001.jpg",
+   "P03/pictures/002.jpg",
+   "P03/pictures/003.jpg",
+   "P03/pictures/004.jpg",
+   "P03/pictures/005.jpg",
+   "P03/pictures/006.jpg",
+   "P03/pictures/007.jpg"
+  ]
+ },
+ "P04": {
+  "writing": [
+   {
+    "title": "P04",
+    "text": "Kris M.\n12/7/26\n\nA material that I've created for my world are emotion-reactive gems. They feel smooth but also rough, some would describe the feeling similar to a diamond. These gems can appear in the forms of many different colors, based on the wielder\u2019s emotions. They're quite shiny, enough to catch your eye. Maybe there's more to them than what meets the eye.\nThis material is not only difficult to acquire but it is also hard to buy. A currency made for strictly buying this material would be gold coins. In my world, the currency is the same as the one we have irl, but silver and gold coins have more value and are mainly used for big purchases. \nThis currency would be carefully carried in a person's pocket, or stored away somewhere safe in their homes. \nThis currency would belong to a wealthy individual, a working individual who saved up, or a thief. Although, if I had to be specific, I would imagine the thief. This person would not exactly be wealthy, most likely ordinary. This individual would have the silver or gold coins because they've stolen it and want to purchase something that has a great value. Maybe like the gems? Their clothing would consist of dark clothes, harder to see at night. The shape of their clothes would be a bit oversized, but just enough to keep their silhouette hidden to make a stealthy escape. The clothing that they wear would probably be made out of a rough material to avoid being grabbed or injured during their thieving. It is a normal style of clothing in the world I've created, it is just as modern as ours, if you're going for a streetwear look that is. \n\n\nThese objects tell a few things about the world that it was implemented into. One of the things that these gems tell about the world is that somewhere, these gems are seen as highly valued materials/minerals. Also, this can also display the types of people that could possibly want or already own these objects due to the custom currency used to purchase them."
+   }
+  ],
+  "slides": [
+   "P04/slides/001.jpg"
+  ],
+  "pictures": []
+ },
+ "sounds": []
+}

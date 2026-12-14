@@ -1,0 +1,111 @@
+{
+ "version": 4,
+ "P00": {
+  "bio": "Hi my name is jaden collado and I am currently a student at city tech college and I am studying for an emerging media degree specifically because I wish to become a game designer in the future\n\n(Pending future changes to make this longer)"
+ },
+ "P01": {
+  "writing": [],
+  "slides": [
+   "P01/slides/001.jpg",
+   "P01/slides/002.jpg",
+   "P01/slides/003.jpg",
+   "P01/slides/004.jpg",
+   "P01/slides/005.jpg",
+   "P01/slides/006.jpg",
+   "P01/slides/007.jpg"
+  ],
+  "pictures": [
+   "P01/pictures/001.jpg",
+   "P01/pictures/002.jpg",
+   "P01/pictures/003.jpg",
+   "P01/pictures/004.jpg",
+   "P01/pictures/005.jpg",
+   "P01/pictures/006.jpg",
+   "P01/pictures/007.jpg",
+   "P01/pictures/008.jpg",
+   "P01/pictures/009.jpg",
+   "P01/pictures/010.jpg",
+   "P01/pictures/011.jpg"
+  ]
+ },
+ "P03": {
+  "writing": [
+   {
+    "title": "Figma link",
+    "text": "https://www.figma.com/board/YIbaq9Tx88s0CcHMKgeGxa/Scanner-calculator?node-id=0-1&t=umhBC5vDaYlwgstc-1"
+   },
+   {
+    "title": "Figma project link",
+    "text": "https://www.figma.com/design/N4mQdMW9PTw5auYyj20ehf/Untitled?node-id=0-1&p=f&t=b1m8wQf0oJuFrRLg-0"
+   }
+  ],
+  "slides": [
+   "P03/slides/001.jpg",
+   "P03/slides/002.jpg",
+   "P03/slides/003.jpg"
+  ],
+  "pictures": []
+ },
+ "sounds": [
+  {
+   "id": "214319",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "217817",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "419165",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "544894",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "613142",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "643313",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "645855",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "678714",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "737484",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "851546",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  }
+ ]
+}

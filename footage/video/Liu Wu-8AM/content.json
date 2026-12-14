@@ -1,0 +1,76 @@
+{
+ "version": 4,
+ "P00": {
+  "bio": ""
+ },
+ "P01": {
+  "writing": [],
+  "slides": [
+   "P01/slides/001.jpg",
+   "P01/slides/002.jpg",
+   "P01/slides/003.jpg",
+   "P01/slides/004.jpg",
+   "P01/slides/005.jpg",
+   "P01/slides/006.jpg",
+   "P01/slides/007.jpg"
+  ],
+  "pictures": []
+ },
+ "P03": {
+  "writing": [],
+  "slides": [
+   "P03/slides/001.jpg",
+   "P03/slides/002.jpg",
+   "P03/slides/003.jpg",
+   "P03/slides/004.jpg"
+  ],
+  "pictures": [
+   "P03/pictures/001.jpg",
+   "P03/pictures/002.jpg",
+   "P03/pictures/003.jpg",
+   "P03/pictures/004.jpg",
+   "P03/pictures/005.jpg",
+   "P03/pictures/006.jpg",
+   "P03/pictures/007.jpg",
+   "P03/pictures/008.jpg",
+   "P03/pictures/009.jpg",
+   "P03/pictures/010.jpg",
+   "P03/pictures/011.jpg"
+  ]
+ },
+ "P04": {
+  "writing": [],
+  "slides": [
+   "P04/slides/001.jpg",
+   "P04/slides/002.jpg",
+   "P04/slides/003.jpg"
+  ],
+  "pictures": []
+ },
+ "sounds": [
+  {
+   "id": "179666",
+   "author": "ikbenraar",
+   "title": "rally cross passing by and commentator",
+   "found": "P02\\04_audition\\Imported Files\\179666__ikbenraar__rally_cross_passing-by-and-commentator.aiff"
+  },
+  {
+   "id": "414919",
+   "author": "scenes",
+   "title": "budapest metro line m3 ambiance people talking in background",
+   "found": "P02\\04_audition\\Imported Files\\414919__scenes__budapest-metro-line-m3-ambiance-people-talking-in-background 48000 1.wav"
+  },
+  {
+   "id": "733553",
+   "author": "misperpodcast",
+   "title": "beeping car horn from inside car engine off",
+   "found": "P02\\04_audition\\Imported Files\\733553__misperpodcast__beeping-car-horn-from-inside-car-engine-off.wav"
+  },
+  {
+   "id": "833567",
+   "author": "bassimat",
+   "title": "birds singing with city noise floor in the background",
+   "found": "P02\\04_audition\\Imported Files\\833567__bassimat__birds-singing-with-city-noise-floor-in-the-background.wav"
+  }
+ ]
+}

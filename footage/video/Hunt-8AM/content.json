@@ -1,0 +1,63 @@
+{
+ "version": 4,
+ "P00": {
+  "bio": "Jaeden H\n\nMy name is Jaeden Hunt, I\u2019m a student at City tech and I\u2019m a freshman. My major is in emerging media of technology. I love to use my creativity to create things. In addition I like hanging out with friends, meeting new people, basketball, video games, and the gym. I live in Queens and I went to Francis Lewis High School. I am interested in technology, creative design, and learning how to further my growth.\nSo far at this school, I have had the opportunity to explore different forms of design, programming, and interactive media. I enjoy working on projects that allow me to express my creativity while also developing my problem solving skills.\nOne thing I enjoy about creating projects is being able to start with a simple idea and slowly turn it into something bigger and interesting. I am always open to new ideas and experimenting with new things.\nIn the future, I hope to continue expanding my knowledge of technology and design while discovering new career opportunities that align with my interests. This portfolio shows my work and progress as a student."
+ },
+ "P01": {
+  "writing": [],
+  "slides": [
+   "P01/slides/001.jpg",
+   "P01/slides/002.jpg",
+   "P01/slides/003.jpg",
+   "P01/slides/004.jpg",
+   "P01/slides/005.jpg",
+   "P01/slides/006.jpg",
+   "P01/slides/007.jpg",
+   "P01/slides/008.jpg",
+   "P01/slides/009.jpg"
+  ],
+  "pictures": []
+ },
+ "P03": {
+  "writing": [
+   {
+    "title": "link.txt",
+    "text": "https://www.figma.com/proto/5y7bjKDFPLBZuXsUpFSZnh/Untitled?node-id=15-26&p=f&t=V5kMRpcEjdThzz5v-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"
+   }
+  ],
+  "slides": [],
+  "pictures": []
+ },
+ "sounds": [
+  {
+   "id": "79136",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "271443",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "370214",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "790958",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  },
+  {
+   "id": "811787",
+   "author": "",
+   "title": "",
+   "found": ".p02-sources.txt"
+  }
+ ]
+}

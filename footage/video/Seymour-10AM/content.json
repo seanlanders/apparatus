@@ -1,0 +1,52 @@
+{
+ "version": 4,
+ "P00": {
+  "bio": ""
+ },
+ "P01": {
+  "writing": [
+   {
+    "title": "P01 link",
+    "text": "One of my first Prodjects (I did slide 7 and 8):\nhttps://docs.google.com/presentation/d/1arHBiRrUpL9uSJfMtM5iZcrDWJqMX09nXAlb8xEicWc/edit?usp=sharing"
+   }
+  ],
+  "slides": [
+   "P01/slides/001.jpg",
+   "P01/slides/002.jpg",
+   "P01/slides/003.jpg",
+   "P01/slides/004.jpg",
+   "P01/slides/005.jpg",
+   "P01/slides/006.jpg",
+   "P01/slides/007.jpg",
+   "P01/slides/008.jpg"
+  ],
+  "pictures": []
+ },
+ "P03": {
+  "writing": [
+   {
+    "title": "Nicholas L The Odd Jobber",
+    "text": "Nicholas L. Seymour                                                                                                                                Page-1\nProfessor Shaun                            [Lab 08]\nTechnology entertainment \n11/02/2026\n\tThe Odd Jobber!\nAre you still looking for a Job? Maybe this Device can help! All you gotta do is extend the antenna from the device and allow it to catch a signal once it catches a distress signal you will get a notification allowing you to take up whatever job somebody puts up no questions asked.\nPeople can send out distress calls and offer money for random strangers to help out with their problems the distress caller gets to pick whatever price they want but the distress seeker can always choose to take up another job or request more money exchange for the task to be completed.[My User flow]: My user flow was very rough I had no idea what to do, I felt like I had very limited options since you can do almost anything on a smart phone I am considering to just make this device and App for smart phones instead. I did however learn something from this. Maybe I could work better with a partner? I don\u2019t know. I was originally going to make something podcast related, but I ended up just taking the antenna design from the radio.\nI did have a fine time working on this I enjoyed making the 3D gifs and models of the wireframe of this project."
+   }
+  ],
+  "slides": [
+   "P03/slides/001.jpg",
+   "P03/slides/002.jpg",
+   "P03/slides/003.jpg"
+  ],
+  "pictures": []
+ },
+ "P04": {
+  "writing": [
+   {
+    "title": "World Building",
+    "text": "World Building: [This idea, based on Solar punk] Wind world, a grassy plains like planet with Strong winds amd living foliage. on this planet a group of humans (Lets just call them the Solars) manged to colonized this planet and build towns and villages powered by Wind stocks and windmills that are slowly turned into Wind turbines. A semi modern futuristic society would form built on wind as well as the minerals on the inside of this planet. On this planet there are no trees, Some humans from the old world who are apart of the colonized may construct tree like structures. wood is very un-common on this planet, Humans from \u201cThe old world\u201d is someone usually 70+ or older some \u201cOld world humans\u201d tell story\u2019s of the old world tp the youth to some what document \u201cOld world items like smart phones. In this \u201cNew world\u201d Instead of Phones people use communication disks (Some times they can be built into arm enhancements or armors as well as helmets."
+   }
+  ],
+  "slides": [
+   "P04/slides/001.jpg"
+  ],
+  "pictures": []
+ },
+ "sounds": []
+}
