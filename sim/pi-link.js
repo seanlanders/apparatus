@@ -32,8 +32,8 @@
     opened(n, lines) {
       const out = [];
       if (n !== shownN) {
-        out.push('N' + n);
-        const sec = (D.students[n] || {}).section;
+        out.push('N' + n);                             // N<n>: student n; NC: the credits
+        const sec = n === 'C' ? '' : (D.students[n] || {}).section;
         if (sec) out.push('T5:' + sec);
         shown = [];
         shownN = n;
@@ -43,7 +43,9 @@
       if (out.length) post('/crt', out.join('\n'));
     },
     roster() { shownN = null; shown = []; post('/crt', 'R'); },
+    index() { shownN = null; shown = []; post('/crt', 'I'); },
     edge() { post('/crt', 'E'); },
+    wrap() { post('/crt', 'W'); },
   };
   const brain = makeBrain(D, screen, crt);
 
@@ -52,12 +54,14 @@
   es.onmessage = (e) => {
     const m = e.data.trim().toUpperCase();
     if (/^O\d+$/.test(m)) brain.open(Number(m.slice(1)));
+    else if (m === 'OC') brain.openCredits();          // CREDITS, from the index
     else if (m.length === 1 && 'UDLRGS'.includes(m)) brain.letter(m);
     else if (m === 'LOST') screen.slate('lost the Arduino\nreplug it and restart apparatus_server.py');
   };
 
   // A keyboard on the Pi: act as the Arduino's controls (it echoes them back as presses)
-  const KEYS = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R', g: 'G', G: 'G', r: 'S', R: 'S' };
+  const KEYS = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R',
+    Enter: 'G', g: 'G', G: 'G', Backspace: 'S', r: 'S', R: 'S' };
   addEventListener('keydown', (e) => {
     const b = KEYS[e.key];
     if (b && !e.repeat) { post('/crt', 'K' + b); e.preventDefault(); }

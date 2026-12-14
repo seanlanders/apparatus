@@ -5,9 +5,12 @@
 //   The CRT (right)  the Arduino, ported: the roster and index as in apparatus-roster.ino; once a
 //                    student is open, the "third display": who, where, the mode, what the stick does.
 //                    Every press blinks its border; an edge (nothing that way) flashes the whole screen.
-//   The stick        arrow keys, or click the arrows.   GREEN: G, or click.   RED: R, or click.
+//   The stick        arrow keys, or click the arrows.   IN (green): Enter or G.   OUT (red): Backspace or R.
 //
-// Nothing wraps round, on the roster or in the grid. See brain.js for the rules.
+// Everything loops round (12/14), on the roster, the index and in the grid; a loop gives one quick flash.
+// The roster moves in reading order: right from a page's last icon is the next page's first; down from
+// its bottom row is the next page's top row. CREDITS is the INDEX screen's bottom line (red from the roster).
+// See brain.js for the rules.
 // The class comes from sim/sim-data.js, written by tools/make_sim.py (make_stick.py runs it).
 
 const D = window.APPARATUS;
@@ -68,7 +71,7 @@ const TV = {
 const COLS = 3, ROWS = 3, PER = 9, CELL_X = [4, 44, 84], CELL_Y = [0, 25, 50];
 const NAME_Y = 77, PAGE_Y = 88, CHARS = 20;
 const N = D.names.length;
-let mode = 'SPLASH', sel = 0, indexSel = 0, splashUntil = 0;
+let mode = 'SPLASH', sel = 0, indexSel = 0, splashUntil = 0, creditsOpen = false;
 
 const pageCount = () => Math.max(1, Math.ceil(N / PER));
 const pageOf = (i) => Math.floor(i / PER);
@@ -101,16 +104,18 @@ function drawRoster() {
   TV.print(66, PAGE_Y, 'RED:INDEX');
 }
 
-function drawIndex() {
+function drawIndex() {               // the pages by name range; CREDITS on the bottom line (12/14)
   TV.clear();
   TV.print(0, 0, 'INDEX');
   TV.print(66, 0, 'GRN:GO');
-  const pages = pageCount(), first = indexSel > 9 ? indexSel - 9 : 0;
-  for (let k = 0; k < 10 && first + k < pages; k++) {
+  const pages = pageCount(), first = indexSel > 7 && indexSel < pages ? indexSel - 7 : 0;
+  for (let k = 0; k < 8 && first + k < pages; k++) {
     const p = first + k;
     TV.print(0, 12 + k * 8, (p === indexSel ? '>' : ' ') + (p + 1) + ' ' +
       surnameOf(p * PER, 8) + '-' + surnameOf(lastOnPage(p), 8));
   }
+  TV.rect(0, 83, 119, 0);
+  TV.print(0, 88, (indexSel === pages ? '>' : ' ') + 'CREDITS');
 }
 
 function wrap(text, width) {
@@ -129,6 +134,12 @@ function wrap(text, width) {
 // where (P01 SLIDES 3/7), the mode, what the stick does, what the buttons do, the last press.
 function drawOpened() {
   TV.clear();
+  if (creditsOpen) {
+    TV.print(39, 14, 'CREDITS');
+    TV.rect(0, 44, 119, 0);
+    [48, 58, 68, 78, 88].forEach((y, k) => { if (crtLines[k]) TV.print(0, y, crtLines[k].slice(0, CHARS)); });
+    return;
+  }
   const b = D.icons[sel];
   for (let y = 0; y < 21; y++) for (let x = 0; x < 28; x++) {
     const cx = x + 2, cy = y + 2;
@@ -144,28 +155,38 @@ function drawOpened() {
 const redraw = () => (mode === 'ROSTER' ? drawRoster() : mode === 'INDEX' ? drawIndex() : drawOpened());
 
 // Returns false at an edge (nothing that way): no wraparound, on the roster either.
-function moveRoster(b) {
+function moveRoster(b) {          // as in apparatus-roster.ino (Sean, 12/14): reading order, page to page
   const page = pageOf(sel), k = sel % PER, row = Math.floor(k / COLS), col = k % COLS, pages = pageCount();
-  if (b === 'R') {
-    if (col < COLS - 1 && sel + 1 <= lastOnPage(page)) sel++;
-    else if (page < pages - 1) sel = Math.min((page + 1) * PER + row * COLS, lastOnPage(page + 1));
-    else return false;
-  } else if (b === 'L') {
-    if (col > 0) sel--;
-    else if (page > 0) sel = Math.min((page - 1) * PER + row * COLS + COLS - 1, lastOnPage(page - 1));
-    else return false;
-  } else if (b === 'U') {
-    if (row > 0) sel -= COLS; else return false;
-  } else if (b === 'D') {
-    const t = sel + COLS, last = lastOnPage(page);
+  const last = lastOnPage(page), was = sel;
+  const next = () => { if (page + 1 >= pages) { wrappedLast = true; return 0; } return page + 1; };
+  const prev = () => { if (page === 0) { wrappedLast = true; return pages - 1; } return page - 1; };
+  wrappedLast = false;
+  if (b === 'R') {                               // the next icon; after a page's last, the next page's first
+    if (sel < last) sel++;
+    else sel = next() * PER;
+  } else if (b === 'L') {                        // the icon before; before a page's first, the page before's last
+    if (sel > page * PER) sel--;
+    else sel = lastOnPage(prev());
+  } else if (b === 'D') {                        // down a row; off the bottom, the next page's top row, same column
+    const t = sel + COLS;
     if (row < ROWS - 1 && t <= last) sel = t;
-    else if (row < ROWS - 1 && Math.floor(last / COLS) % ROWS > row) sel = last;   // short last row
-    else return false;
+    else if (row < ROWS - 1 && Math.floor((last % PER) / COLS) > row) sel = last;   // a short last row
+    else { const np = next(); sel = Math.min(np * PER + col, lastOnPage(np)); }
+  } else if (b === 'U') {                        // up a row; off the top, the page before's bottom row, same column
+    if (row > 0) sel -= COLS;
+    else {
+      const pp = prev(), pl = lastOnPage(pp), lastRow = Math.floor((pl % PER) / COLS);
+      let t = pp * PER + lastRow * COLS + col;
+      if (t > pl) t = lastRow > 0 ? t - COLS : pl;
+      sel = t;
+    }
   }
-  return true;
+  return sel !== was;
 }
+let wrappedLast = false;
 
 const edge = () => { flashUntil = millis() + 260; };
+const wrapCue = () => { flashUntil = millis() + 90; };      // looped round: one quick flash
 
 // One press of a control (letters as the Arduino sends them: U D L R G, S = red)
 function press(b) {
@@ -176,10 +197,15 @@ function press(b) {
     if (b === 'G') { mode = 'OPENED'; brain.open(sel); return; }
     if (b === 'S') { mode = 'INDEX'; indexSel = pageOf(sel); }
     else if (!moveRoster(b)) edge();
+    else if (wrappedLast) wrapCue();
   } else if (mode === 'INDEX') {
-    const pages = pageCount();
-    if (b === 'U') { if (indexSel > 0) indexSel--; else edge(); }
-    else if (b === 'D') { if (indexSel < pages - 1) indexSel++; else edge(); }
+    const pages = pageCount();                   // lines 0 .. pages-1: the pages; line `pages`: CREDITS
+    if (b === 'U' || b === 'D') {
+      const i = indexSel + (b === 'D' ? 1 : -1);
+      indexSel = (i + pages + 1) % (pages + 1);
+      if (i < 0 || i > pages) wrapCue();
+    }
+    else if (b === 'G' && indexSel === pages) { mode = 'OPENED'; creditsOpen = true; crtLines = []; brain.openCredits(); return; }
     else if (b === 'G') { sel = indexSel * PER; mode = 'ROSTER'; }
     else if (b === 'S') mode = 'ROSTER';
     else edge();
@@ -189,9 +215,15 @@ function press(b) {
 
 // What the Pi (brain.js) tells the CRT
 const crt = {
-  opened(n, lines) { sel = n; mode = 'OPENED'; crtLines = lines; redraw(); },
-  roster() { mode = 'ROSTER'; redraw(); },
+  opened(n, lines) {
+    creditsOpen = n === 'C';
+    if (!creditsOpen) sel = n;
+    mode = 'OPENED'; crtLines = lines; redraw();
+  },
+  roster() { mode = 'ROSTER'; creditsOpen = false; redraw(); },
+  index() { mode = 'INDEX'; indexSel = pageCount(); creditsOpen = false; redraw(); },
   edge,
+  wrap: wrapCue,
 };
 
 // ------------------------------------------------------------------ the controls
@@ -220,6 +252,8 @@ function drawButton(b, colour) {
   stroke(on ? YELLOW : 'rgba(0,0,0,0.25)'); strokeWeight(on ? 7 : 3);
   fill(on ? lerpColor(color(colour), color(255), 0.35) : colour);
   circle(c.x, c.y, c.r * 2);
+  noStroke(); fill(255); textFont('monospace'); textStyle(BOLD); textSize(26); textAlign(CENTER, CENTER);
+  text(b === 'G' ? 'IN' : 'OUT', c.x, c.y + 1);
   pop();
 }
 
@@ -236,7 +270,9 @@ function hit(mx, my) {
 function down(b) { if (lit[b]) return; lit[b] = true; litUntil[b] = millis() + 140; press(b); }
 function up(b) { lit[b] = false; }
 
-const KEYS = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R', g: 'G', G: 'G', r: 'S', R: 'S' };
+// IN (green): Enter or G.  OUT (red): Backspace or R.  (Jesse and Lia, 12/14: keys people already know.)
+const KEYS = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R',
+  Enter: 'G', g: 'G', G: 'G', Backspace: 'S', r: 'S', R: 'S' };
 function keyPressed() { const b = KEYS[key]; if (b) { down(b); return false; } }
 function keyReleased() { const b = KEYS[key]; if (b) { up(b); return false; } }
 function mousePressed() { const b = hit(mouseX / s, mouseY / s); if (b) { heldByMouse.add(b); down(b); } }
@@ -303,11 +339,11 @@ function draw() {
   textSize(20); textStyle(BOLD); text('THE APPARATUS', SCREEN1.x, 430); textStyle(NORMAL);
   textSize(14);
   const withWork = D.students.filter((st) => Object.keys(st.cols).length > 1).length;
-  const lines = ['arrow keys  the stick', 'G           green: in', 'R           red: out', '',
+  const lines = ['arrow keys       the stick', 'Enter (or G)     IN', 'Backspace (or R) OUT', '',
     'hover:  \u2190\u2192 P00-P04  \u2191\u2193 class', 'inside: \u2190\u2192 step \u2191 text \u2193 pics', '',
     N + ' on the roster, ' + withWork + ' with work', 'as of ' + D.made];
   lines.forEach((t, i) => text(t, SCREEN1.x, 460 + i * 20));
-  textAlign(CENTER, TOP); text('GREEN  G', BTN.G.x, BTN.G.y + BTN.G.r + 14); text('RED  R', BTN.S.x, BTN.S.y + BTN.S.r + 14);
+  textAlign(CENTER, TOP); text('Enter', BTN.G.x, BTN.G.y + BTN.G.r + 14); text('Backspace', BTN.S.x, BTN.S.y + BTN.S.r + 14);
   pop();
 }
 
