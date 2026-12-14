@@ -63,6 +63,7 @@
   const KEYS = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R',
     Enter: 'G', g: 'G', G: 'G', Backspace: 'S', r: 'S', R: 'S' };
   addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;      // the browser's (Ctrl+Shift+R reloads)
     const b = KEYS[e.key];
     if (b && !e.repeat) { post('/crt', 'K' + b); e.preventDefault(); }
   });

@@ -273,8 +273,10 @@ function up(b) { lit[b] = false; }
 // IN (green): Enter or G.  OUT (red): Backspace or R.  (Jesse and Lia, 12/14: keys people already know.)
 const KEYS = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R',
   Enter: 'G', g: 'G', G: 'G', Backspace: 'S', r: 'S', R: 'S' };
-function keyPressed() { const b = KEYS[key]; if (b) { down(b); return false; } }
-function keyReleased() { const b = KEYS[key]; if (b) { up(b); return false; } }
+// With Ctrl, Alt or Cmd held, a key is the browser's (Ctrl+Shift+R reloads; Ctrl+R isn't the red button).
+const browsers = (e) => !!e && (e.ctrlKey || e.altKey || e.metaKey);
+function keyPressed(e) { if (browsers(e)) return true; const b = KEYS[key]; if (b) { down(b); return false; } }
+function keyReleased(e) { if (browsers(e)) return true; const b = KEYS[key]; if (b) { up(b); return false; } }
 function mousePressed() { const b = hit(mouseX / s, mouseY / s); if (b) { heldByMouse.add(b); down(b); } }
 function mouseReleased() { for (const b of heldByMouse) up(b); heldByMouse.clear(); }
 
